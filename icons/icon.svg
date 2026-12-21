@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6c63ff"/>
+      <stop offset="50%" style="stop-color:#a855f7"/>
+      <stop offset="100%" style="stop-color:#ff6584"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0"/>
+    </linearGradient>
+  </defs>
+  <!-- Background rounded square -->
+  <rect width="512" height="512" rx="110" fill="url(#bg)"/>
+  <!-- Gloss overlay -->
+  <rect width="512" height="256" rx="110" fill="url(#glow)"/>
+  <!-- Calculator body -->
+  <rect x="96" y="80" width="320" height="352" rx="32" fill="rgba(255,255,255,0.18)"/>
+  <rect x="96" y="80" width="320" height="352" rx="32" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="3"/>
+  <!-- Display screen -->
+  <rect x="116" y="100" width="280" height="90" rx="16" fill="rgba(0,0,0,0.3)"/>
+  <!-- Screen text lines -->
+  <rect x="280" y="120" width="100" height="12" rx="6" fill="rgba(255,255,255,0.4)"/>
+  <rect x="230" y="146" width="150" height="22" rx="8" fill="rgba(255,255,255,0.9)"/>
+  <!-- Mic button (center top of keypad) -->
+  <circle cx="256" cy="240" r="36" fill="rgba(255,255,255,0.25)" stroke="rgba(255,255,255,0.6)" stroke-width="3"/>
+  <circle cx="256" cy="240" r="24" fill="rgba(255,255,255,0.9)"/>
+  <!-- Mic icon inside -->
+  <rect x="248" y="224" width="16" height="24" rx="8" fill="#6c63ff"/>
+  <path d="M242 244 Q242 260 256 260 Q270 260 270 244" stroke="#6c63ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <line x1="256" y1="260" x2="256" y2="268" stroke="#6c63ff" stroke-width="3" stroke-linecap="round"/>
+  <line x1="248" y1="268" x2="264" y2="268" stroke="#6c63ff" stroke-width="3" stroke-linecap="round"/>
+  <!-- Calculator buttons row 1 -->
+  <rect x="116" y="292" width="56" height="36" rx="10" fill="rgba(255,255,255,0.2)"/>
+  <rect x="184" y="292" width="56" height="36" rx="10" fill="rgba(255,255,255,0.2)"/>
+  <rect x="252" y="292" width="56" height="36" rx="10" fill="rgba(255,255,255,0.2)"/>
+  <rect x="320" y="292" width="56" height="36" rx="10" fill="rgba(255,100,132,0.5)"/>
+  <!-- Calculator buttons row 2 -->
+  <rect x="116" y="340" width="56" height="36" rx="10" fill="rgba(255,255,255,0.2)"/>
+  <rect x="184" y="340" width="56" height="36" rx="10" fill="rgba(255,255,255,0.2)"/>
+  <rect x="252" y="340" width="56" height="36" rx="10" fill="rgba(255,255,255,0.2)"/>
+  <rect x="320" y="340" width="56" height="36" rx="10" fill="rgba(255,255,255,0.2)"/>
+  <!-- Equals button (wide) -->
+  <rect x="116" y="388" width="124" height="36" rx="10" fill="rgba(255,255,255,0.9)"/>
+  <rect x="252" y="388" width="124" height="36" rx="10" fill="rgba(255,255,255,0.2)"/>
+  <!-- = symbol -->
+  <line x1="151" y1="401" x2="207" y2="401" stroke="#6c63ff" stroke-width="4" stroke-linecap="round"/>
+  <line x1="151" y1="414" x2="207" y2="414" stroke="#6c63ff" stroke-width="4" stroke-linecap="round"/>
+  <!-- Dots on other buttons -->
+  <circle cx="144" cy="310" r="5" fill="rgba(255,255,255,0.8)"/>
+  <circle cx="212" cy="310" r="5" fill="rgba(255,255,255,0.8)"/>
+  <circle cx="280" cy="310" r="5" fill="rgba(255,255,255,0.8)"/>
+  <circle cx="144" cy="358" r="5" fill="rgba(255,255,255,0.8)"/>
+  <circle cx="212" cy="358" r="5" fill="rgba(255,255,255,0.8)"/>
+  <circle cx="280" cy="358" r="5" fill="rgba(255,255,255,0.8)"/>
+  <circle cx="348" cy="358" r="5" fill="rgba(255,255,255,0.8)"/>
+  <circle cx="314" cy="406" r="5" fill="rgba(255,255,255,0.8)"/>
+  <circle cx="348" cy="406" r="5" fill="rgba(255,255,255,0.8)"/>
+</svg>

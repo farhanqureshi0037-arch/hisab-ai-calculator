@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><title>Icon Generator</title></head>
+<body>
+<canvas id="c192" width="192" height="192" style="display:none"></canvas>
+<canvas id="c512" width="512" height="512" style="display:none"></canvas>
+<img id="svg" src="icon.svg" style="display:none"/>
+<script>
+window.onload = function() {
+  const img = document.getElementById('svg');
+  img.onload = function() {
+    ['192','512'].forEach(size => {
+      const canvas = document.getElementById('c' + size);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, parseInt(size), parseInt(size));
+      const link = document.createElement('a');
+      link.download = 'icon-' + size + '.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+  };
+  if (img.complete) img.onload();
+};
+</script>
+</body>
+</html>

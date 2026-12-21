@@ -1,0 +1,13 @@
+{
+  "name": "hisab-ai-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HISAB AI calculator PWA and optional server-side AI proxy",
+  "scripts": {
+    "start": "node server/ai-proxy.js",
+    "test": "node tests/runtime-test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover"/>
+<meta name="theme-color" content="#6c63ff"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="format-detection" content="telephone=no"/>
+<meta name="application-name" content="Hisab AI Calculator"/>
+<meta name="apple-mobile-web-app-title" content="Hisab AI Calculator"/>
+<meta name="description" content="Hisab AI Calculator – Hindi mein bolkar calculation karein, percentage aur square root solve karein, aur daily income-expense hisaab rakhein."/>
+<meta name="keywords" content="Hisab AI Calculator, voice calculator, Hindi calculator, daily hisaab, income expense tracker"/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Hisab AI Calculator – Voice Calculator"/>
+<meta property="og:description" content="Hindi mein bolkar calculation aur daily hisaab. Free, offline-first calculator app."/>
+<meta property="og:url" content="https://hisabai-vzfn7hgp.manus.space/"/>
+<meta property="og:site_name" content="Hisab AI Calculator"/>
+<meta property="og:image" content="https://hisabai-vzfn7hgp.manus.space/icons/icon-512.png"/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Hisab AI Calculator – Voice Calculator"/>
+<meta name="twitter:description" content="Hindi voice calculator aur daily income-expense hisaab app."/>
+<meta name="twitter:image" content="https://hisabai-vzfn7hgp.manus.space/icons/icon-512.png"/>
+<link rel="canonical" href="https://hisabai-vzfn7hgp.manus.space/"/>
+<title>Hisab AI Calculator – Voice &amp; Daily Hisaab</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Hisab AI Calculator","alternateName":["HISAB AI","hisab.ai.calculator"],"url":"https://hisabai-vzfn7hgp.manus.space/","applicationCategory":"UtilitiesApplication","operatingSystem":"iOS, Android, Safari, Chrome, Edge","description":"Hindi voice calculator aur daily income-expense hisaab app.","inLanguage":"hi"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hisab AI Calculator kya hai?","acceptedAnswer":{"@type":"Answer","text":"Hisab AI Calculator ek Hindi voice calculator hai jo bolkar calculation aur daily income-expense hisaab mein madad karta hai."}},{"@type":"Question","name":"Kya Hisab AI Calculator free hai?","acceptedAnswer":{"@type":"Answer","text":"Haan, Hisab AI Calculator browser mein free use kiya ja sakta hai aur local data ke saath offline-first tarike se kaam karta hai."}}]}</script>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="icons/icon-192.png"/>
+<link rel="icon" href="icons/brand-logo.png" type="image/png"/>
+<link rel="stylesheet" href="css/base.css?v=30"/>
+<link rel="stylesheet" href="css/style.css?v=30"/>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-icon"><img src="icons/brand-logo.png" alt="HISAB AI logo" style="width:100%;height:100%;max-width:90px;max-height:90px;object-fit:cover;display:block;"/></div>
+  <div class="splash-name">Hisab AI Calculator</div>
+  <div class="splash-tag">Smart Voice Calculator</div>
+  <div class="splash-loader"><div class="splash-bar"></div></div>
+</div>
+
+<div id="app">
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-logo">
+      <div class="logo-box"><img src="icons/brand-logo.png" alt="HISAB AI logo" style="width:100%;height:100%;max-width:38px;max-height:38px;object-fit:cover;display:block;"/></div>
+      <div>
+        <div class="logo-title">Hisab AI Calculator</div>
+        <div class="logo-sub">Voice Calculator</div>
+      </div>
+    </div>
+    <button class="hbtn" id="themeBtn" aria-label="Toggle dark mode" onclick="toggleTheme()">Theme</button>
+  </header>
+
+  <!-- LANGUAGE -->
+  <div class="lang-bar">
+    <span></span>
+    <span class="lang-lbl">Bhasha / Language</span>
+    <select id="langSelect" onchange="onLangChange(this.value)"></select>
+  </div>
+
+  <!-- AD -->
+  
+
+  <!-- DASHBOARD -->
+  <main id="pg-dashboard" class="page">
+    <section class="seo-intro" aria-labelledby="dashboard-title">
+      <div class="product-badge">HISAB AI WORKSPACE</div>
+      <h1 id="dashboard-title">Smart Hisab, Smart Zindagi</h1>
+      <p>Your local financial overview, built around your real records.</p>
+    </section>
+    <section class="hero-banner" aria-label="HISAB AI product introduction">
+      <div class="hero-copy"><span class="hero-kicker">SMART FINANCIAL WORKSPACE</span><h2>HISAB AI Calculator</h2><p>Smart Hisab, Smart Zindagi</p><div class="hero-points"><span>Voice calculator</span><span>Daily Hisab</span><span>Local data</span><span>Hindi + English math</span></div></div>
+      <div class="hero-orb" aria-hidden="true">AI</div>
+    </section>
+    <div class="stat-grid">
+      <div class="stat green"><div class="stat-lbl">Income</div><div class="stat-val" id="dashIncome">₹0</div></div>
+      <div class="stat red"><div class="stat-lbl">Expense</div><div class="stat-val" id="dashExpense">₹0</div></div>
+      <div class="stat purple"><div class="stat-lbl">Balance</div><div class="stat-val" id="dashBalance">₹0</div></div>
+      <div class="stat orange"><div class="stat-lbl">Savings</div><div class="stat-val" id="dashSavings">0%</div></div>
+    </div>
+    <section class="card activity-panel"><div class="card-title">Seven-day overview</div><div class="activity-chart" id="dashChart" role="img" aria-label="Seven-day income and expense chart"></div><div class="chart-legend"><span><i class="legend-income"></i>Income</span><span><i class="legend-expense"></i>Expense</span></div></section>
+    <section class="card quick-actions"><div class="card-title">Quick actions</div><div class="quick-grid"><button class="add-btn" onclick="navTo('voice')">Voice calculator</button><button class="secondary-btn" onclick="navTo('hisab')">Add transaction</button><button class="secondary-btn" onclick="navTo('reports')">View reports</button><button class="secondary-btn" onclick="navTo('more')">Workspace settings</button></div></section>
+    <section class="card dashboard-note"><div class="card-title">Data ownership</div><p>Your records stay on this device unless you choose to export or restore a backup.</p></section>
+  </main>
+
+  <!-- ── PAGE: AI CHAT ── -->
+  <main id="pg-chat" class="page">
+    <section class="chat-header">
+      <div><div class="product-badge">HISAB AI · CHAT</div><h1>Ask Hisab AI</h1><p>Type or speak your money and product-price question.</p></div>
+      <button class="vbtn blue" onclick="clearChat()">New chat</button>
+    </section>
+    <section class="chat-shell" aria-label="HISAB AI chat">
+      <div class="chat-status"><span class="chat-status-dot" id="aiStatusDot"></span><span id="aiStatusText">HISAB AI assistant · Checking Real AI mode…</span><span class="chat-status-note" id="aiStatusNote">Secure server connection</span></div>
+      <div class="chat-messages" id="chatMessages" aria-live="polite">
+        <div class="chat-message assistant"><div class="chat-avatar">H</div><div class="chat-bubble"><strong>Namaste, main HISAB AI hoon.</strong><br>Product quantity, price, percentage aur daily hisaab ke questions pooch sakte hain. Jaise: “5 mobile ₹50,000 ke hain, 15 kitne ke honge?”</div></div>
+      </div>
+      <form class="chat-composer" onsubmit="sendChatMessage(event)">
+        <button type="button" class="chat-mic" onclick="toggleChatMic()" aria-label="Speak question">Speak</button>
+        <input id="chatInput" type="text" autocomplete="off" placeholder="Message HISAB AI..." aria-label="Type a message" />
+        <button type="submit" class="chat-send" aria-label="Send message">Send</button>
+      </form>
+      <div class="chat-suggestions"><button type="button" onclick="askChatSuggestion('5 mobile 50000 ke hain to 15 mobile kitne ke honge')">Product price</button><button type="button" onclick="askChatSuggestion('50 popcorn ki keemat 2 rupaye hai')">Any product</button><button type="button" onclick="askChatSuggestion('mera answer do')">Ask answer</button></div>
+    </section>
+  </main>
+
+  <!-- ── PAGE: VOICE ── -->
+  <main id="pg-voice" class="page active">
+
+    <section class="seo-intro" aria-labelledby="seo-title">
+      <div class="product-badge">PRIVATE · OFFLINE-FIRST</div>
+      <h1 id="seo-title">Hisab AI Calculator</h1>
+      <p>Bolkar calculation karein aur daily money tracking ko simple rakhein.</p>
+    </section>
+    <p class="voice-support-note">Hindi and English number-and-operation phrases are tested. Speech recognition needs a supported browser and may use its online speech service. Other language choices change the speech locale; calculation support is not verified for them.</p>
+
+    <div class="trust-row" aria-label="Product benefits">
+      <div><strong>No signup</strong><span>Start instantly</span></div>
+      <div><strong>Local data</strong><span>Your device</span></div>
+      <div><strong>Backup ready</strong><span>Easy export</span></div>
+    </div>
+
+    <div class="mic-wrap">
+      <div class="mic-orbit">
+        <div class="mic-ring"></div>
+        <div class="mic-ring2"></div>
+        <button class="mic-btn" id="micBtn" aria-label="Start voice input" onclick="toggleMic()">Speak</button>
+      </div>
+      <p class="mic-lbl" id="micLabel">Tap to speak</p>
+    </div>
+
+    <!-- Result Box -->
+    <div class="result-box" aria-live="polite">
+      <div class="rb-heard" id="vsHeard">Kuch bolein... jaise "500 mein 200 jodo"</div>
+      <div class="rb-expr"  id="vsExpr"></div>
+      <div class="rb-ans"   id="vsResult"></div>
+    </div>
+
+    <form class="voice-ask" onsubmit="submitVoiceText(event)" aria-label="Ask HISAB AI by typing">
+      <label for="voiceTextInput">Type your question</label>
+      <div class="voice-ask-row">
+        <input id="voiceTextInput" class="fi" type="text" autocomplete="off" placeholder="Jaise: 5 mobile ₹50,000 ke hain, 15 kitne ke honge?" />
+        <button class="add-btn voice-ask-btn" type="submit">Ask AI</button>
+      </div>
+      <p class="voice-ask-help">Voice ya typing—dono ek hi AI-style calculator engine se answer पाएँगे।</p>
+    </form>
+
+    <!-- Voice Buttons -->
+    <div class="vbtn-row">
+      <button class="vbtn green" onclick="repeatAnswer()">Listen</button>
+      <button class="vbtn blue"  onclick="repeatAnswer()">Repeat</button>
+      <button class="vbtn gray"  id="muteBtn" onclick="toggleMute()" aria-pressed="true">Voice ON · Mute</button>
+      <button class="vbtn gray"  onclick="testVoice()">Test voice</button>
+    </div>
+
+    <!-- Volume -->
+    <div class="vol-row">
+      <span>Volume</span>
+      <input type="range" id="volSlider" min="0" max="1" step="0.05" value="0.9" oninput="onVolChange(this.value)"/>
+      <span>Volume</span>
+    </div>
+
+    <div id="noVoiceMsg" class="card no-voice" hidden>
+      <div style="font-size:2rem;">️</div>
+      <p style="color:var(--t2);font-size:.85rem;margin-top:8px;">
+        Voice input ke liye microphone permission allow karein. Browser support ke hisaab se voice features alag ho sakte hain.
+      </p>
+    </div>
+
+  </main>
+
+  <!-- ── PAGE: CALCULATOR ── -->
+  <main id="pg-calc" class="page">
+
+    <div class="card-title" style="padding:0 0 12px;">Calculator</div>
+
+    <div class="calc-screen">
+      <div class="cs-expr"  id="csExpr">0</div>
+      <div class="cs-val"   id="csInput">0</div>
+    </div>
+
+    <div class="keypad">
+      <button class="kb red2"  onclick="calcClear()">AC</button>
+      <button class="kb gray2" onclick="calcBack()">⌫</button>
+      <button class="kb gray2" onclick="calcPercent()">%</button>
+      <button class="kb op"    onclick="calcOp('÷')">÷</button>
+
+      <button class="kb num" onclick="calcNum('7')">7</button>
+      <button class="kb num" onclick="calcNum('8')">8</button>
+      <button class="kb num" onclick="calcNum('9')">9</button>
+      <button class="kb op"  onclick="calcOp('×')">×</button>
+
+      <button class="kb num" onclick="calcNum('4')">4</button>
+      <button class="kb num" onclick="calcNum('5')">5</button>
+      <button class="kb num" onclick="calcNum('6')">6</button>
+      <button class="kb op"  onclick="calcOp('-')">−</button>
+
+      <button class="kb num" onclick="calcNum('1')">1</button>
+      <button class="kb num" onclick="calcNum('2')">2</button>
+      <button class="kb num" onclick="calcNum('3')">3</button>
+      <button class="kb op"  onclick="calcOp('+')">+</button>
+
+      <button class="kb gray2" onclick="calcSqrt()">√</button>
+      <button class="kb num s2" onclick="calcNum('0')">0</button>
+      <button class="kb num" onclick="calcDot()">.</button>
+
+      <button class="kb eq s2" onclick="calcEqual()">=</button>
+    </div>
+
+    <section class="card calculator-help"><div class="card-title">Math & product examples</div>    <div class="chips"><button class="chip" type="button" onclick="calcClear();calcNum('500');calcOp('+');calcNum('200');calcEqual()">500 + 200</button><button class="chip" type="button" onclick="calcClear();calcNum('500');calcOp('×');calcNum('10');calcOp('÷');calcNum('100');calcEqual()">10% of 500</button><button class="chip" type="button" onclick="navTo('chat');askChatSuggestion('5 mobile 50000 ke hain to 15 mobile kitne ke honge')">Product price in AI Chat</button></div></section>
+
+  </main>
+
+  <!-- ── PAGE: DAILY HISAB ── -->
+  <main id="pg-hisab" class="page">
+
+    <div class="card-title" style="padding:0 0 12px;">Daily Hisab</div>
+
+    <!-- Summary -->
+    <div class="stat-grid">
+      <div class="stat green">
+        <div class="stat-ico"></div>
+        <div class="stat-lbl">Amdani</div>
+        <div class="stat-val" id="stIncome">₹0</div>
+      </div>
+      <div class="stat red">
+        <div class="stat-ico"></div>
+        <div class="stat-lbl">Kharcha</div>
+        <div class="stat-val" id="stExpense">₹0</div>
+      </div>
+      <div class="stat purple">
+        <div class="stat-ico">Balance</div>
+        <div class="stat-lbl">Baaki</div>
+        <div class="stat-val" id="stBalance">₹0</div>
+      </div>
+      <div class="stat orange">
+        <div class="stat-ico">Savings</div>
+        <div class="stat-lbl">Bachat %</div>
+        <div class="stat-val" id="stSavings">0%</div>
+      </div>
+    </div>
+
+    <section class="card activity-panel" aria-labelledby="activity-title">
+      <div class="card-title" id="activity-title">Financial activity</div>
+      <div class="activity-chart" id="activityChart" role="img" aria-label="Income and expense activity chart"></div>
+      <div class="chart-legend"><span><i class="legend-income"></i>Income</span><span><i class="legend-expense"></i>Expense</span></div>
+    </section>
+
+    <!-- Filter -->
+    <div class="frow">
+      <button class="fc on" onclick="hisabFilter('all',this)">Sab</button>
+      <button class="fc"    onclick="hisabFilter('today',this)">Aaj</button>
+      <button class="fc"    onclick="hisabFilter('week',this)">Is Hafte</button>
+      <button class="fc"    onclick="hisabFilter('month',this)">Is Mahine</button>
+    </div>
+
+    <!-- Add Form -->
+    <div class="card" style="padding:14px;">
+      <div class="card-title">Add record</div>
+      <div class="frow2">
+        <div class="fg">
+          <label for="hType">Type</label>
+          <select class="fi" id="hType">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="hAmt">Amount (INR)</label>
+          <input type="number" class="fi" id="hAmt" placeholder="500"/>
+        </div>
+      </div>
+      <div class="frow2">
+        <div class="fg">
+          <label for="hDesc">Description</label>
+          <input type="text" class="fi" id="hDesc" placeholder="Salary, Kiraya, Khaana..."/>
+        </div>
+        <div class="fg" style="max-width:130px;">
+          <label for="hDate">Date</label>
+          <input type="date" class="fi" id="hDate"/>
+        </div>
+      </div>
+      <button class="add-btn" onclick="addRecord()">Add record</button>
+    </div>
+
+    <button class="danger-btn" onclick="clearHisab()">Delete all records</button>
+
+    <div class="card" style="overflow:hidden;" id="hisabListCard">
+      <div id="hisabList"></div>
+    </div>
+
+  </main>
+
+  <!-- ── PAGE: HISTORY ── -->
+  <main id="pg-hist" class="page">
+
+    <div class="card-title" style="padding:0 0 12px;">History</div>
+    <button class="danger-btn" onclick="clearHistory()">Delete all history</button>
+    <div class="card" style="overflow:hidden;">
+      <div id="histList"></div>
+    </div>
+
+  </main>
+
+  <!-- REPORTS -->
+  <main id="pg-reports" class="page">
+    <div class="card-title">Reports & Analytics</div>
+    <section class="card activity-panel"><div class="card-title">Current-period activity</div><div class="activity-chart" id="reportsChart" role="img" aria-label="Income and expense report chart"></div><div class="chart-legend"><span><i class="legend-income"></i>Income</span><span><i class="legend-expense"></i>Expense</span></div></section>
+    <section class="card report-table"><div class="card-title">Summary</div><div class="report-row"><span>Total income</span><strong id="reportIncome">₹0</strong></div><div class="report-row"><span>Total expense</span><strong id="reportExpense">₹0</strong></div><div class="report-row"><span>Balance</span><strong id="reportBalance">₹0</strong></div><div class="report-row"><span>Savings rate</span><strong id="reportSavings">0%</strong></div></section>
+    <section class="card dashboard-note"><div class="card-title">No invented figures</div><p>This report uses only saved local records. Add a transaction in Daily Hisab to populate the analytics.</p></section>
+  </main>
+
+  <!-- ── PAGE: MORE ── -->
+  <main id="pg-more" class="page">
+
+    <div class="card-title" style="padding:0 0 12px;">Settings & support</div>
+
+    <!-- About -->
+    <div class="card" style="text-align:center;padding:20px;">
+      <img class="about-logo" src="icons/brand-logo.png" alt="HISAB AI logo" style="width:82px;height:82px;max-width:82px;max-height:82px;object-fit:cover;display:block;margin:0 auto 8px;"/>
+      <div class="about-name">Hisab AI Calculator</div>
+      <div class="about-ver">Version 2.0 · Offline-first workspace</div>
+      <div class="about-desc">
+        A practical voice calculator and daily money workspace for homes, shops and small teams.<br>
+        Built for quick answers, clear records and private on-device data.
+      </div>
+    </div>
+
+    <section class="card seo-faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Product guide</h2>
+      <h3>Voice calculator</h3>
+      <p>Mic par tap karke Hindi ya English mein boliye, jaise “500 mein 200 jodo”. App answer dikhayega aur Voice ON hone par sunayega.</p>
+      <h3>Daily workspace</h3>
+      <p>Income, expense, date aur description device par save karke daily performance dekh sakte hain.</p>
+    </section>
+
+    <div class="card" style="padding:14px;">
+      <div class="card-title">Data portability</div>
+      <p style="font-size:.85rem;color:var(--t2);margin:6px 0 12px;">Export a backup for safekeeping or move your records to another device.</p>
+      <div class="backup-actions">
+        <button class="add-btn" onclick="exportBackup()">Download backup</button>
+        <button class="secondary-btn" onclick="triggerImport()">Restore backup</button>
+      </div>
+      <input id="backupFile" class="sr-only" type="file" accept="application/json,.json" onchange="importBackupFile(this)"/>
+    </div>
+    <div class="card" style="padding:14px;">
+      <div class="card-title">Free use & optional AI</div>
+      <p style="font-size:.85rem;color:var(--t2);line-height:1.55;">Calculator, voice math and local records are free to use on this device. General AI chat is optional and needs a separately hosted server and provider API key; the provider may charge for usage. No unlimited free AI usage is promised.</p>
+    </div>
+
+    <div class="card" style="padding:14px;">
+      <div class="card-title">Android install</div>
+      <p style="font-size:.85rem;color:var(--t2);margin:6px 0 12px;">Install the Android app directly on a compatible Android phone.</p>
+      <a class="add-btn download-link" href="downloads/HISAB-AI-FINAL-RC.apk" download="HISAB-AI-FINAL-RC.apk">Download Android APK</a>
+    </div>
+
+    <div class="card" style="padding:14px;">
+      <div class="card-title">iPhone / iPad install</div>
+      <p style="font-size:.85rem;color:var(--t2);margin:6px 0 0;">Open this website in Safari, tap Share, then Add to Home Screen. The same Hisab AI workspace will open with its logo.</p>
+    </div>
+
+    <div class="card" style="overflow:hidden;">
+      <button class="menu-row" id="installBtn" onclick="installApp()" hidden>
+        <span class="menu-ico" style="background:#eeeaff;">Install</span>
+        <div><div class="menu-lbl">App Install Karein</div><div class="menu-sub">Phone ya desktop par shortcut</div></div>
+        <span class="menu-arr">›</span>
+      </button>
+      <button class="menu-row" onclick="resetAllData()" style="border:none;">
+        <span class="menu-ico" style="background:#ffecec;">Reset</span>
+        <div><div class="menu-lbl">Reset Local Data</div><div class="menu-sub">Hisaab, history aur settings clear</div></div>
+        <span class="menu-arr">›</span>
+      </button>
+    </div>
+
+    <!-- Menu -->
+    <div class="card" style="overflow:hidden;">
+      <button class="menu-row" onclick="toggleTheme()">
+        <span class="menu-ico" style="background:#f0e8ff;">Theme</span>
+        <div><div class="menu-lbl">Dark / Light Mode</div><div class="menu-sub">Theme badlein</div></div>
+        <span class="menu-arr">›</span>
+      </button>
+      <button class="menu-row" onclick="openModal('privModal')">
+        <span class="menu-ico" style="background:#e8f4ff;"></span>
+        <div><div class="menu-lbl">Privacy Policy</div><div class="menu-sub">Aapka data safe hai</div></div>
+        <span class="menu-arr">›</span>
+      </button>
+      <button class="menu-row" onclick="openModal('termsModal')">
+        <span class="menu-ico" style="background:#fff4e8;"></span>
+        <div><div class="menu-lbl">Terms of Service</div><div class="menu-sub">Use ki shartein</div></div>
+        <span class="menu-arr">›</span>
+      </button>
+      <button class="menu-row" onclick="shareApp()" style="border:none;">
+        <span class="menu-ico" style="background:#e8ffee;"></span>
+        <div><div class="menu-lbl">Share Hisab AI</div><div class="menu-sub">Send the public app link</div></div>
+        <span class="menu-arr">›</span>
+      </button>
+    </div>
+
+
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <aside class="desktop-sidebar" aria-label="Primary navigation"><div class="sidebar-brand"><div class="sidebar-mark">H</div><div><strong>HISAB AI</strong><small>Calculator</small></div></div><div class="sidebar-tagline">Smart Hisab, Smart Zindagi</div><nav class="sidebar-nav" aria-label="App pages"><button class="sidebar-nav-link" data-page="dashboard" onclick="navTo('dashboard')">Home</button><button class="sidebar-nav-link" data-page="chat" onclick="navTo('chat')">AI Chat</button><button class="sidebar-nav-link" data-page="voice" onclick="navTo('voice')">Voice Calculator</button><button class="sidebar-nav-link" data-page="calc" onclick="navTo('calc')">Calculator</button><button class="sidebar-nav-link" data-page="hisab" onclick="navTo('hisab')">Daily Hisab</button><button class="sidebar-nav-link" data-page="hist" onclick="navTo('hist')">History</button><button class="sidebar-nav-link" data-page="reports" onclick="navTo('reports')">Reports</button><button class="sidebar-nav-link" data-page="more" onclick="navTo('more')">More & Settings</button></nav><div class="sidebar-premium"><span>FREE · LOCAL-FIRST</span><strong>Your private<br>daily calculator</strong></div></aside>
+  <nav class="bnav">
+    <button class="ni on" id="ni-dashboard" onclick="navTo('dashboard')"><span class="ni-ico">Home</span><span class="ni-lbl">Home</span></button>
+    <button class="ni" id="ni-chat" onclick="navTo('chat')"><span class="ni-ico">Chat</span><span class="ni-lbl">AI Chat</span></button>
+    <button class="ni on" id="ni-voice" onclick="navTo('voice')">
+      <span class="ni-ico">Speak</span><span class="ni-lbl">Voice</span>
+    </button>
+    <button class="ni" id="ni-calc" onclick="navTo('calc')">
+      <span class="ni-ico">Calc</span><span class="ni-lbl">Calc</span>
+    </button>
+    <button class="ni" id="ni-hisab" onclick="navTo('hisab')">
+      <span class="ni-ico">Hisab</span><span class="ni-lbl">Hisab</span>
+    </button>
+    <button class="ni" id="ni-hist" onclick="navTo('hist')">
+      <span class="ni-ico">History</span><span class="ni-lbl">History</span>
+    </button>
+    <button class="ni" id="ni-reports" onclick="navTo('reports')"><span class="ni-ico">Reports</span><span class="ni-lbl">Reports</span></button>
+    <button class="ni" id="ni-more" onclick="navTo('more')">
+      <span class="ni-ico">Settings</span><span class="ni-lbl">More</span>
+    </button>
+  </nav>
+
+</div><!-- #app -->
+
+<!-- ── MODALS ── -->
+<div class="overlay" id="privModal" role="dialog" aria-modal="true" aria-labelledby="privTitle">
+  <div class="sheet">
+    <button class="sheet-x" aria-label="Close privacy policy" onclick="closeModal('privModal')">Close</button>
+    <div class="sheet-handle"></div>
+    <div class="sheet-title" id="privTitle">Privacy policy</div>
+    <div class="doc">
+      <p><b>Last updated: 2026</b></p>
+      <h3>Data</h3>
+      <p>Daily hisaab, settings aur calculation history aapke browser ke local storage mein save hote hain. Browser ka data clear karne ya device badalne par ye records mit sakte hain. Isliye samay-samay par Backup Download karein.</p>
+      <h3>Voice</h3>
+      <p>Voice input browser ki speech-recognition seva par nirbhar karta hai. Browser ya operating system audio ko process karne ke liye apni seva ko bhej sakta hai. Isliye voice ko poori tarah offline ya private hone ki guarantee nahi di jaati.</p>
+      <h3>Optional AI chat</h3>
+      <p>General AI chat is disabled unless the app operator configures a secure server and provider API key. When enabled, your chat messages are sent to that server and its AI provider. HISAB AI does not store chat history on its server, but the provider's privacy and retention terms apply. API or hosting charges may apply.</p>
+      <h3>No account or analytics</h3>
+      <p>HISAB AI does not require an account and this source does not add advertising or analytics. Records are stored in this browser on this device; export a backup before clearing site data or changing devices.</p>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+  <div class="sheet">
+    <button class="sheet-x" aria-label="Close terms of service" onclick="closeModal('termsModal')">Close</button>
+    <div class="sheet-handle"></div>
+    <div class="sheet-title" id="termsTitle">Terms of service</div>
+    <div class="doc">
+      <p><b>Last updated: 2026</b></p>
+      <h3>Use</h3>
+      <p>HISAB AI personal, household, shop and small-business record keeping ke liye use kiya ja sakta hai.</p>
+      <h3>Accuracy</h3>
+      <p>Calculations accurate hain lekin important financial decisions ke liye kisi expert se zaroor milein.</p>
+      <h3>Availability</h3>
+      <p>HISAB AI ke sabhi maujooda features bina kisi account ya payment ke istemal kiye ja sakte hain.</p>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/storage.js?v=30"></script>
+<script src="js/calculator.js?v=30"></script>
+<script src="js/voice.js?v=30"></script>
+<script src="js/i18n.js?v=30"></script>
+<script src="js/app.js?v=30"></script>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=30').catch(() => {});
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const splash = document.getElementById('splash');
+    if (!splash) return;
+    splash.style.opacity = '0';
+    splash.style.transform = 'scale(1.05)';
+    setTimeout(() => splash.remove(), 500);
+  }, 900);
+});
+</script>
+</body>
+</html>
